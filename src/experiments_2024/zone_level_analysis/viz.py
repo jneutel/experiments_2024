@@ -154,7 +154,7 @@ def get_background_shading(idx, shade_weekends=False, sps=None):
     if sps is not None:
         unique = sps.unique()
         for i in range(len(unique)):
-            C[unique[i]] = COLORS[i]
+            C[unique[i]] = COLORS[i % len(COLORS)]
     for this_idx in idx:
         if (
             this_idx.hour < OCCUPANCY_TIME_RANGE[0].hour
@@ -734,7 +734,7 @@ def make_dot_plot(
                     if (color_legend is not None) and ("color" in color_legend):
                         color = color_legend["color"][y_cols[this_col_i]]
                     else:
-                        color = COLORS[this_col_i]
+                        color = COLORS[this_col_i % len(COLORS)]
                 elif color_data is not None:
                     # mode 2: we entered in color data
                     if len(list(color_data[these_keys[0]].columns)) == 1:
@@ -754,7 +754,7 @@ def make_dot_plot(
                         if (color_legend is not None) and ("color" in color_legend):
                             color = color_legend["color"][color_num]
                         else:
-                            color = COLORS[color_num]
+                            color = COLORS[color_num % len(COLORS)]
                 color_error_bars = mcolors.to_rgba(color, alpha=0.5)
                 color_error_bars = f"rgba({int(color_error_bars[0]*255)}, {int(color_error_bars[1]*255)}, {int(color_error_bars[2]*255)}, {color_error_bars[3]})"
 
@@ -872,7 +872,7 @@ def make_dot_plot(
             if (color_legend is not None) and ("color" in color_legend):
                 color = color_legend["color"][this_color_key]
             else:
-                color = COLORS[this_color_key_i]
+                color = COLORS[this_color_key_i % len(COLORS)]
 
             if name is None:
                 continue
@@ -1231,7 +1231,7 @@ def make_scatter_plot(
                     if (color_legend is not None) and ("color" in color_legend):
                         color = color_legend["color"][y_cols[this_col_i]]
                     else:
-                        color = COLORS[this_col_i]
+                        color = COLORS[this_col_i % len(COLORS)]
                 elif color_data is not None:
                     # mode 2: we entered in color data
                     if len(list(color_data[these_keys[0]].columns)) == 1:
@@ -1251,7 +1251,7 @@ def make_scatter_plot(
                         if (color_legend is not None) and ("color" in color_legend):
                             color = color_legend["color"][color_num]
                         else:
-                            color = COLORS[color_num]
+                            color = COLORS[color_num % len(COLORS)]
 
                 color_error_bars = mcolors.to_rgba(color, alpha=0.5)
                 color_error_bars = f"rgba({int(color_error_bars[0]*255)}, {int(color_error_bars[1]*255)}, {int(color_error_bars[2]*255)}, {color_error_bars[3]})"
@@ -1373,7 +1373,7 @@ def make_scatter_plot(
             if (color_legend is not None) and ("color" in color_legend):
                 color = color_legend["color"][this_color_key]
             else:
-                color = COLORS[this_color_key_i]
+                color = COLORS[this_color_key_i % len(COLORS)]
 
             if name is None:
                 continue
@@ -1687,7 +1687,7 @@ def make_time_series(
         if line_legend is not None and "color" in line_legend:
             c = line_legend["color"][this_var]
         else:
-            c = COLORS[i]
+            c = COLORS[i % len(COLORS)]
         if line_legend is not None and "style" in line_legend:
             s = line_legend["style"][this_var]
             if s == "solid":
@@ -2001,7 +2001,7 @@ def plot_experiment_delta(
             this_y = ys[these_idx]
 
             # first plot the dots
-            color = COLORS[c]
+            color = COLORS[c % len(COLORS)]
             if "color" in dot_legend and condition in dot_legend["color"]:
                 color = dot_legend["color"][condition]
 
@@ -2354,7 +2354,7 @@ def plot_experiment_regression(
             these_idx = list(set(idxs[condition]).intersection(set(list(ys.index))))
             this_y = ys[these_idx]
             this_x = T.loc[these_idx]
-            color = COLORS[c]
+            color = COLORS[c % len(COLORS)]
 
             # first plot the dots
             if "color" in line_legend and condition in line_legend["color"]:
@@ -2862,7 +2862,7 @@ def plot_experiment_summary(
             if (marker_legend is not None) and ("color" in marker_legend):
                 color = marker_legend["color"][col]
             else:
-                color = COLORS[i]
+                color = COLORS[i % len(COLORS)]
             # name
             if (marker_legend is not None) and ("name" in marker_legend):
                 name = marker_legend["name"][col]
@@ -3243,7 +3243,7 @@ def make_bar_plot(
         bar_legend = {"name": {}, "color": {}, "opacity": {}, "pattern": {}}
         for g in range(len(groups)):
             bar_legend["name"][groups[g]] = groups[g]
-            bar_legend["color"][groups[g]] = COLORS[g]
+            bar_legend["color"][groups[g]] = COLORS[g % len(COLORS)]
             bar_legend["opacity"][groups[g]] = 1
             bar_legend["pattern"][groups[g]] = ""
     else:
@@ -3254,7 +3254,7 @@ def make_bar_plot(
         if "color" not in bar_legend:
             bar_legend["color"] = {}
             for g in range(len(groups)):
-                bar_legend["color"][groups[g]] = COLORS[g]
+                bar_legend["color"][groups[g]] = COLORS[g % len(COLORS)]
         if "opacity" not in bar_legend:
             bar_legend["opacity"] = {}
             for g in range(len(groups)):
